@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kim Ngọc — Trang sức cao cấp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-gem"></i>
+                    <span>Kim Ngọc</span>
+                </a>
+                
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Tìm nhẫn, dây chuyền, bông tai, nhẫn cưới...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link active">
+                        <i class="fas fa-home"></i>
+                        <span>Trang chủ</span>
+                    </a>
+                    <a href="cart.html" class="nav-link cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Giỏ hàng</span>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </a>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Banner -->
+            <section class="hero-banner">
+                <div class="hero-content">
+                    <p class="hero-eyebrow">Bộ sưu tập mới 2026</p>
+                    <h1>Trang sức vàng &amp; kim cương</h1>
+                    <p>Chọn lựa từ trang sức cưới, vàng 18K đến kim cương kiểm định — giao hàng toàn quốc, bảo hành rõ ràng.</p>
+                    <a href="#products" class="btn btn-primary">Xem sản phẩm</a>
+                </div>
+            </section>
+
+            <!-- Filters -->
+            <section class="filters" id="filters">
+                <div class="filter-group">
+                    <label>Danh mục:</label>
+                    <select id="categoryFilter">
+                        <option value="all">Tất cả</option>
+                        <option value="gold">Trang sức vàng</option>
+                        <option value="silver">Trang sức bạc</option>
+                        <option value="diamond">Kim cương &amp; đá quý</option>
+                        <option value="wedding">Trang sức cưới</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Giá:</label>
+                    <select id="priceSort">
+                        <option value="default">Mặc định</option>
+                        <option value="low">Giá: Thấp đến Cao</option>
+                        <option value="high">Giá: Cao đến Thấp</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group filter-price">
+                    <label>Khoảng giá:</label>
+                    <input type="number" id="minPrice" placeholder="Từ" min="0">
+                    <span>-</span>
+                    <input type="number" id="maxPrice" placeholder="Đến" min="0">
+                    <button class="btn btn-sm" id="applyPriceFilter">Áp dụng</button>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section class="products-section" id="products">
+                <div class="section-header">
+                    <h2>Gợi ý cho bạn</h2>
+                    <div class="wishlist-toggle">
+                        <button class="btn btn-outline" id="showWishlist">
+                            <i class="fas fa-heart"></i> Yêu thích
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Loading Skeleton -->
+                <div class="products-grid" id="productsGrid">
+                    <div class="skeleton-card">
+                        <div class="skeleton-img"></div>
+                        <div class="skeleton-text"></div>
+                        <div class="skeleton-text short"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-img"></div>
+                        <div class="skeleton-text"></div>
+                        <div class="skeleton-text short"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-img"></div>
+                        <div class="skeleton-text"></div>
+                        <div class="skeleton-text short"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-img"></div>
+                        <div class="skeleton-text"></div>
+                        <div class="skeleton-text short"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-img"></div>
+                        <div class="skeleton-text"></div>
+                        <div class="skeleton-text short"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-img"></div>
+                        <div class="skeleton-text"></div>
+                        <div class="skeleton-text short"></div>
+                    </div>
+                </div>
+
+                <!-- Products Container -->
+                <div class="products-grid" id="productsContainer" style="display: none;"></div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Kim Ngọc</h3>
+                    <p>Trang sức vàng, bạc và kim cương — phong cách hiện đại, uy tín từng món.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Khám phá</h4>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="cart.html">Giỏ hàng</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Liên hệ</h4>
+                    <p><i class="fas fa-phone"></i> 1900 1234</p>
+                    <p><i class="fas fa-envelope"></i> concierge@kimngoc.vn</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Kim Ngọc. Thương hiệu demo — không liên kết với PNJ hay bên thứ ba.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
